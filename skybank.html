@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyBank - Sistema Integrado</title>
+    <style>
+        /* =========================================
+           1. VARIÁVEIS E BASE
+           ========================================= */
+        :root {
+            --primary: #1a1a2e;
+            --accent: #4e4eff;
+            --bg: #f0f2f5;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --text-main: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            transition: all 0.3s ease;
+        }
+
+        /* Botão de Alternância de Modo */
+        .mode-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            padding: 10px 20px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* =========================================
+           2. MODO MODERNO (PADRÃO)
+           ========================================= */
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: var(--primary);
+            color: white;
+            padding: 30px 20px;
+        }
+
+        .nav-menu { list-style: none; margin-top: 40px; }
+        .nav-menu li {
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-bottom: 5px;
+        }
+        .nav-menu li.active, .nav-menu li:hover { background: #2d2d44; }
+
+        .main-content { flex: 1; padding: 40px; }
+
+        .balance-card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            width: 350px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-top: 20px;
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .btn-modern {
+            padding: 15px;
+            border: none;
+            background: white;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        /* =========================================
+           3. MODO SIMPLES (ACESSIBILIDADE)
+           ========================================= */
+        .simple-mode .sidebar { display: none; }
+        
+        .simple-mode .main-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .simple-mode .balance-card {
+            width: 100%;
+            background: #e3f2fd;
+            text-align: center;
+            border: 3px solid var(--accent);
+        }
+
+        .simple-mode .balance-card h2 { font-size: 50px; color: var(--primary); }
+
+        .simple-mode .actions-grid {
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .simple-mode .btn-modern {
+            padding: 30px;
+            font-size: 22px;
+            background: var(--primary);
+            color: white;
+            border-radius: 20px;
+        }
+
+        /* Estilo da Tabela Detalhada */
+        .transactions {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .simple-mode .transactions tr {
+            display: block;
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            background: #f9f9f9;
+            border-left: 8px solid #ccc;
+        }
+
+        .simple-mode .pos { border-left-color: var(--success); }
+        .simple-mode .neg { border-left-color: var(--danger); }
+
+        table { width: 100%; border-collapse: collapse; }
+        td { padding: 15px; border-bottom: 1px solid #eee; }
+        .val-pos { color: var(--success); font-weight: bold; }
+        .val-neg { color: var(--danger); font-weight: bold; }
+
+    </style>
+</head>
+<body id="bodyTag">
+
+    <button class="mode-toggle" onclick="toggleMode()">Trocar para Modo Simples</button>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <h2>SkyBank</h2>
+            <ul class="nav-menu">
+                <li class="active">Início</li>
+                <li>Cartões</li>
+                <li>Pix</li>
+                <li>Seguros</li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1 id="welcomeText">Olá, Beatriz</h1>
+                <p id="subText">Confira suas movimentações financeiras.</p>
+                
+                <div class="balance-card">
+                    <span id="labelSaldo">Saldo em conta disponível</span>
+                    <h2 id="saldoValor">R$ 5.420,00</h2>
+                </div>
+            </header>
+
+            <section class="actions-grid">
+                <button class="btn-modern">Pagar Boleto</button>
+                <button class="btn-modern">Área Pix</button>
+                <button class="btn-modern">Transferir</button>
+                <button class="btn-modern">Pedir Ajuda</button>
+            </section>
+
+            <section class="transactions">
+                <h3>Histórico Detalhado</h3>
+                <table>
+                    <tbody>
+                        <tr class="neg">
+                            <td><strong>Supermercado</strong><br><small>Ontem às 14:00</small></td>
+                            <td class="val-neg">- R$ 120,50</td>
+                        </tr>
+                        <tr class="pos">
+                            <td><strong>Recebimento Pix</strong><br><small>Dia 20 de Abril</small></td>
+                            <td class="val-pos">+ R$ 1.500,00</td>
+                        </tr>
+                        <tr class="neg">
+                            <td><strong>Energia Elétrica</strong><br><small>Dia 18 de Abril</small></td>
+                            <td class="val-neg">- R$ 215,00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        function toggleMode() {
+            const body = document.getElementById('bodyTag');
+            const btn = document.querySelector('.mode-toggle');
+            
+            body.classList.toggle('simple-mode');
+
+            if(body.classList.contains('simple-mode')) {
+                btn.innerText = "Trocar para Modo Moderno";
+                document.getElementById('welcomeText').innerText = "Olá, Beatriz! Tudo bem?";
+                document.getElementById('labelSaldo').innerText = "DINHEIRO QUE VOCÊ TEM:";
+                document.getElementById('welcomeText').style.fontSize = "40px";
+            } else {
+                btn.innerText = "Trocar para Modo Simples";
+                document.getElementById('welcomeText').innerText = "Olá, Beatriz";
+                document.getElementById('labelSaldo').innerText = "Saldo em conta disponível";
+                document.getElementById('welcomeText').style.fontSize = "24px";
+            }
+        }
+    </script>
+</body>
+</html>
